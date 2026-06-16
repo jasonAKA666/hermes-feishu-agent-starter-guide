@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>赫尔墨斯公报 · Hermes × 飞书智能体新手使用手册</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,500;1,600;1,700&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['"Playfair Display"', '"Noto Serif SC"', 'serif'],
+          serif: ['"IBM Plex Serif"', '"Noto Serif SC"', 'serif'],
+          mono: ['"JetBrains Mono"', '"Noto Sans SC"', 'monospace'],
+          sans: ['"Noto Sans SC"', 'Inter', 'sans-serif'],
+        },
+        colors: {
+          ink: '#0a0a0a',
+          paper: '#f4f0e6',
+          accent: '#a8311f',
+          muted: '#6f6657',
+          line: '#d8d0bf',
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #f4f0e6;
+    background-image: radial-gradient(#d7cfbd 0.6px, transparent 0.6px);
+    background-size: 14px 14px;
+    color: #0a0a0a;
+  }
+  .paper-card {
+    background-color: #f8f5ec;
+    background-image: radial-gradient(#e3dcca 0.5px, transparent 0.5px);
+    background-size: 11px 11px;
+  }
+  .double-rule {
+    border-top: 3px double #0a0a0a;
+    border-bottom: 1px solid #0a0a0a;
+    height: 6px;
+  }
+  .thin-rule { border-top: 1px solid #0a0a0a; }
+  .col-2 { column-count: 2; column-gap: 2.4rem; column-rule: 1px solid #d8d0bf; }
+  @media (max-width: 700px) { .col-2 { column-count: 1; } }
+  .dropcap::first-letter {
+    font-family: '"Playfair Display"', '"Noto Serif SC"', serif;
+    font-weight: 800;
+    float: left;
+    font-size: 4.4rem;
+    line-height: 3.2rem;
+    padding: 0.4rem 0.7rem 0 0;
+    color: #a8311f;
+  }
+  .prompt::before {
+    content: "PROMPT";
+    position: absolute;
+    top: -0.62rem;
+    left: 0.9rem;
+    background: #0a0a0a;
+    color: #f4f0e6;
+    font-family: '"JetBrains Mono"', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    padding: 0.12rem 0.5rem;
+  }
+  .prompt.note::before { content: "用 / 户 / 这 样 说"; }
+  .sec-num {
+    font-family: '"Playfair Display"', serif;
+    font-weight: 900;
+    line-height: 0.8;
+  }
+  .ornament { letter-spacing: 0.5em; }
+  .fade-in { opacity: 0; transform: translateY(14px); animation: rise 0.9s ease forwards; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+  .tag {
+    font-family: '"JetBrains Mono"', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+  }
+  table.news { border-collapse: collapse; width: 100%; }
+  table.news th, table.news td {
+    border: 1px solid #0a0a0a;
+    padding: 0.7rem 0.85rem;
+    vertical-align: top;
+  }
+  table.news th { background: #0a0a0a; color: #f4f0e6; text-align: left; font-weight: 600; }
+  ::selection { background: #a8311f; color: #f4f0e6; }
+  a:focus-visible { outline: 2px solid #a8311f; outline-offset: 3px; }
+</style>
+</head>
+<body class="font-serif antialiased">
+<main class="mx-auto max-w-[1120px] px-5 sm:px-8 py-8">
+
+  <!-- ░░░ MASTHEAD / DATELINE ░░░ -->
+  <header class="fade-in">
+    <div class="flex items-center justify-between text-[0.62rem] sm:text-xs font-mono tracking-[0.2em] text-muted uppercase pb-2">
+      <span>飞书智能体特刊 · Vol. 01</span>
+      <span class="hidden sm:inline ornament text-accent">❖ ❖ ❖</span>
+      <span>定价：免费 · 全员自取</span>
+    </div>
+    <div class="double-rule"></div>
+    <div class="py-4 text-center">
+      <p class="font-mono text-[0.6rem] sm:text-xs tracking-[0.35em] text-muted uppercase mb-2">The Hermes Gazette · 自进化智能体公报</p>
+      <h1 class="font-display font-black text-5xl sm:text-7xl tracking-tight leading-none">赫尔墨斯公报</h1>
+      <p class="font-display italic text-base sm:text-xl text-muted mt-2">— 写给每一位刚拿到专属 AI 助手的你 —</p>
+    </div>
+    <div class="thin-rule"></div>
+    <div class="flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-1 py-2 text-[0.62rem] sm:text-xs font-mono tracking-[0.15em] text-ink uppercase">
+      <span>2026 年 6 月号</span>
+      <span class="hidden sm:inline">·</span>
+      <span>新手使用手册</span>
+      <span class="hidden sm:inline">·</span>
+      <span class="text-accent font-bold">HERMES × 飞书</span>
+      <span class="hidden sm:inline">·</span>
+      <span>by Nous Research</span>
+    </div>
+    <div class="double-rule"></div>
+  </header>
+
+  <!-- ░░░ HERO HEADLINE ░░░ -->
+  <section class="fade-in mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <div class="lg:col-span-8">
+      <p class="tag text-accent uppercase mb-3">头版头条 · LEAD STORY</p>
+      <h2 class="font-display font-black leading-[0.95] text-4xl sm:text-6xl tracking-tight">
+        把 AI 从「<span class="line-through decoration-accent decoration-2">会说话</span>」<br class="hidden sm:block" />
+        升级到「<span class="italic text-accent">真正用好</span>它」
+      </h2>
+      <div class="mt-6 col-2 font-serif text-[0.97rem] leading-relaxed text-ink/90">
+        <p class="dropcap mb-4">你现在手里有一个 24 小时待命、不会请假、不会摸鱼的智能助手。它就在飞书里，叫一声它就来。这本手册，帮你从「会说话」升级到「真正用好它」——从打招呼，到让它替你自动打卡、整理纪要、分析数据、起草邮件。</p>
+        <p class="mb-4">你的飞书机器人背后运行的是 <strong>Hermes Agent</strong>——由 Nous Research 开发的自进化 AI 智能体。它不只是一个「会聊天的机器人」，而是会<strong>跨会话记忆</strong>、会<strong>主动执行任务</strong>、会<strong>自我学习</strong>、会<strong>多步骤规划</strong>的数字员工。</p>
+        <p>普通 AI 像一本百科全书，你问什么它答什么；你的 Hermes 助手更像一个真实的员工助理——你交代任务，它去执行，做完汇报结果。翻开下一版，开始你的第一条消息。</p>
+      </div>
+    </div>
+    <aside class="lg:col-span-4">
+      <div class="paper-card border border-ink p-5 h-full">
+        <p class="tag uppercase text-accent border-b border-ink pb-2 mb-3">本 期 导 读 · INDEX</p>
+        <ol class="font-mono text-[0.78rem] leading-loose space-y-0.5">
+          <li class="flex gap-2"><span class="text-accent">01</span><a href="#s01" class="hover:text-accent">认识你的 AI 助手</a></li>
+          <li class="flex gap-2"><span class="text-accent">02</span><a href="#s02" class="hover:text-accent">第一次对话：打个招呼</a></li>
+          <li class="flex gap-2"><span class="text-accent">03</span><a href="#s03" class="hover:text-accent">日常对话：怎么说它才懂</a></li>
+          <li class="flex gap-2"><span class="text-accent">04</span><a href="#s04" class="hover:text-accent">发文件 / 图片 / 音频</a></li>
+          <li class="flex gap-2"><span class="text-accent">05</span><a href="#s05" class="hover:text-accent">让它记住你：记忆功能</a></li>
+          <li class="flex gap-2"><span class="text-accent">06</span><a href="#s06" class="hover:text-accent">定时任务：自动打卡</a></li>
+          <li class="flex gap-2"><span class="text-accent">07</span><a href="#s07" class="hover:text-accent">群聊里召唤助手</a></li>
+          <li class="flex gap-2"><span class="text-accent">08</span><a href="#s08" class="hover:text-accent">工作场景实战 20+</a></li>
+          <li class="flex gap-2"><span class="text-accent">09</span><a href="#s09" class="hover:text-accent">进阶技巧：越用越聪明</a></li>
+          <li class="flex gap-2"><span class="text-accent">10</span><a href="#s10" class="hover:text-accent">常见问题 & 避坑</a></li>
+          <li class="flex gap-2"><span class="text-accent">11</span><a href="#s11" class="hover:text-accent">新手 7 天挑战</a></li>
+          <li class="flex gap-2"><span class="text-accent">12</span><a href="#s12" class="hover:text-accent">快捷 Prompt 速查卡</a></li>
+        </ol>
+      </div>
+    </aside>
+  </section>
+
+  <div class="double-rule mt-10"></div>
+
+  <!-- ░░░ §01 认识你的 AI 助手 ░░░ -->
+  <section id="s01" class="mt-10 fade-in">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-1"><span class="sec-num text-6xl text-accent">01</span></div>
+      <div class="lg:col-span-11">
+        <p class="tag uppercase text-muted mb-1">第一章 · MEET YOUR AGENT</p>
+        <h3 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight mb-4">🌟 认识你的 AI 助手</h3>
+        <p class="font-serif text-[0.97rem] leading-relaxed max-w-[65ch] mb-6">它到底是什么？你的飞书机器人背后运行的是 <strong>Hermes Agent</strong>——由 Nous Research 开发的自进化 AI 智能体。下面这张对照表，说清了它和普通聊天机器人的本质区别。</p>
+
+        <table class="news font-serif text-[0.9rem]">
+          <thead>
+            <tr><th class="w-1/2">普通聊天机器人</th><th class="w-1/2">你的 Hermes 助手</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>每次对话都忘记</td><td><strong>跨会话记忆</strong>，你上次说过的事它记得</td></tr>
+            <tr><td>只会回答问题</td><td><strong>主动执行任务</strong>，浏览网页、处理文件、写代码</td></tr>
+            <tr><td>固定模板回复</td><td><strong>自我学习</strong>，越用越了解你的风格</td></tr>
+            <tr><td>单轮问答</td><td><strong>多步骤规划</strong>，拆解复杂任务自动完成</td></tr>
+          </tbody>
+        </table>
+
+        <figure class="mt-6 border-l-4 border-accent pl-5 py-1">
+          <blockquote class="font-display italic text-xl sm:text-2xl leading-snug text-ink">「普通 AI 像一本百科全书，你问什么它答什么。你的 Hermes 助手更像一个真实的员工助理——你交代任务，它去执行，做完汇报结果。」</blockquote>
+          <figcaption class="font-mono text-[0.65rem] tracking-widest text-muted mt-2 uppercase">— 一个比喻</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="thin-rule mt-10"></div>
+
+  <!-- ░░░ §02 第一次对话 ░░░ -->
+  <section id="s02" class="mt-10 fade-in">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-1"><span class="sec-num text-6xl text-accent">02</span></div>
+      <div class="lg:col-span-11">
+        <p class="tag uppercase text-muted mb-1">第二章 · SAY HELLO</p>
+        <h3 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight mb-4">🚀 第一次对话：打个招呼</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <h4 class="font-serif font-semibold text-lg mb-2 border-b border-line pb-1">找到你的助手</h4>
+            <p class="font-serif text-[0.95rem] leading-relaxed">打开飞书 → 在「消息」列表里找到你的专属机器人（管理员已经帮你开通）→ 直接发消息。</p>
+            <h4 class="font-serif font-semibold text-lg mt-6 mb-2 border-b border-line pb-1">第一件事：自我介绍</h4>
+            <p class="font-serif text-[0.95rem] leading-relaxed mb-3">帮它了解你是谁，会让它之后所有的回答都更贴合你。</p>
+            <div class="prompt note relative border border-ink bg-ink text-paper/95 font-mono text-[0.78rem] leading-relaxed p-4 pt-5">你好！我是[你的名字]，在公司负责[你的职责]。我平时主要用你来帮我[你最想做的事，比如：写报告、整理会议纪要、查资料]。我喜欢回答简洁一点，不用太多废话。</div>
+            <p class="font-serif text-[0.85rem] italic text-muted mt-3">🎁 这很重要！Hermes 有持久记忆，它会把你的偏好写入记忆档案，下次对话就自动适配你的风格。</p>
+          </div>
+          <div>
+            <h4 class="font-serif font-semibold text-lg mb-2 border-b border-line pb-1">试试这些开场白</h4>
+            <div class="space-y-3">
+              <div class="prompt relative border border-ink paper-card font-mono text-[0.78rem] leading-relaxed p-4 pt-5">帮我介绍一下你自己，你都能做什么？</div>
+              <div class="prompt relative border border-ink paper-card font-mono text-[0.78rem] leading-relaxed p-4 pt-5">现在是周一早上，帮我想想今天该从哪几件事开始？</div>
+              <div class="prompt relative border border-ink paper-card font-mono text-[0.78rem] leading-relaxed p-4 pt-5">随便给我讲个有意思的行业小知识</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="thin-rule mt-10"></div>
+
+  <!-- ░░░ §03 日常对话 ░░░ -->
+  <section id="s03" class="mt-10 fade-in">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-1"><span class="sec-num text-6xl text-accent">03</span></div>
+      <div class="lg:col-span-11">
+        <p class="tag uppercase text-muted mb-1">第三章 · TALK NATURALLY</p>
+        <h3 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight mb-3">💬 日常对话：怎么说话它才听懂</h3>
+        <p class="font-serif text-[0.97rem] leading-relaxed max-w-[65ch] mb-6">很多人第一次用 AI 会觉得「我要怎么措辞它才听懂」，其实完全不用担心。<strong>说话越自然，效果往往越好。</strong>三个让助手更好用的技巧 ——</p>
+
+        <!-- 技巧 1 -->
+        <div class="mb-8">
+          <p class="font-display italic text-xl mb-3"><span class="text-accent font-bold not-italic">✅ 技巧 1</span> · 给背景，不只给问题</p>
+          <table class="news font-serif text-[0.88rem]">
+            <thead><tr><th class="w-1/2">❌ 不太好</th><th class="w-1/2">✅ 更好</th></tr></thead>
+            <tbody>
+              <tr><td>帮我写一封邮件</td><td>帮我写一封给供应商的邮件，催他们这周必须发货，语气要礼貌但明确</td></tr>
+              <tr><td>翻译一下这段话</td><td>把这段话翻译成英文，对象是美国客户，要专业正式</td></tr>
+              <tr><td>帮我想个方案</td><td>我们下周要做一个线上直播活动，帮我想一个拉新用户参与的方案，预算有限</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- 技巧 2 -->
+          <div>
+            <p class="font-display italic text-xl mb-3"><span class="text-accent font-bold not-italic">✅ 技巧 2</span> · 告诉它你想要的格式</p>
+            <div class="space-y-3">
+              <div class="prompt relative border border-ink paper-card font-mono text-[0.76rem] leading-relaxed p-4 pt-5">帮我整理这些信息，输出成一个可以直接发给老板的报告，要有结论、数据支撑、建议三个部分。</div>
+              <div class="prompt relative border border-ink paper-card font-mono text-[0.76rem] leading-relaxed p-4 pt-5">给我列一个清单，每条不超过一句话，我要贴到群里。</div>
+            </div>
+          </div>
+          <!-- 技巧 3 -->
+          <div>
+            <p class="font-display italic text-xl mb-3"><span class="text-accent font-bold not-italic">✅ 技巧 3</span> · 不满意就直接说</p>
+            <div class="space-y-3">
+              <div class="prompt relative border border-ink paper-card font-mono text-[0.76rem] leading-relaxed p-4 pt-5">太长了，精简到 3 条要点</div>
+              <div class="prompt relative border border-ink paper-card font-mono text-[0.76rem] leading-relaxed p-4 pt-5">语气太正式了，改成随意一点的口语风格</div>
+              <div class="prompt relative border border-ink paper-card font-mono text-[0.76rem] leading-relaxed p-4 pt-5">重新来，这次帮我从用户角度出发想</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="thin-rule mt-10"></div>
+
+  <!-- ░░░ §04 发文件 ░░░ -->
+  <section id="s04" class="mt-10 fade-in">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-1"><span class="sec-num text-6xl text-accent">04</span></div>
+      <div class="lg:col-span-11">
+        <p class="tag uppercase text-muted mb-1">第四章 · FILES, IMAGES & AUDIO</p>
+        <h3 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight mb-3">📎 发文件、图片、音频：它都能处理</h3>
+        <p class="font-serif text-[0.97rem] leading-relaxed max-w-[65ch] mb-6">Hermes 在飞书里支持接收多种格式，你可以直接拖文件进对话框。</p>
+
+        <table class="news font-serif text-[0.88rem] mb-8">
+          <thead><tr><th class="w-2/5">你发的内容</th><th class="w-3/5">助手能做什么</th></tr></thead>
+          <tbody>
+            <tr><td>📄 PDF / Word / Excel</td><td>读取内容，总结、提取关键信息、回答问题</td></tr>
+            <tr><td>🖼️ 图片（JPG / PNG）</td><td>识别图中文字、分析图表、描述内容</td></tr>
+            <tr><td>🎙️ 录音文件（MP3 / M4A）</td><td>转录文字、总结内容</td></tr>
+            <tr><td>📊 数据表格（XLSX / CSV）</td><td>分析数据、生成报告、找异常</td></tr>
+            <tr><td>📝 TXT / Markdown</td><td>直接读取并处理</td></tr>
+          </tbody>
+        </table>
+
+        <p class="font-display italic text-2xl text-accent mb-4">三个实战案例</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="border border-ink paper-card p-4">
+            <p class="font-mono text-[0.6rem] tracking-widest text-accent uppercase mb-2">场景 · 会议录音</p>
+            <p class="font-serif text-[0.85rem] mb-3">你刚开完会，有一段录音 ——</p>
+            <div class="prompt relative border border-ink bg-ink text-paper/95 font-mono text-[0.72rem] leading-relaxed p-3 pt-5">[发送会议录音] 帮我整理这个会议的纪要，包括：讨论了什么、做了哪些决定、谁负责什么事、截止时间是什么。输出格式要适合直接发到群里。</div>
+          </div>
+          <div class="border border-ink paper-card p-4">
+            <p class="font-mono text-[0.6rem] tracking-widest text-accent uppercase mb-2">场景 · 英文报价单</p>
+            <p class="font-serif text-[0.85rem] mb-3">收到一份英文合同 / 报价单 ——</p>
+            <div class="prompt relative border border-ink bg-ink text-paper/95 font-mono text-[0.72rem] leading-relaxed p-3 pt-5">[发送 PDF 文件] 这是供应商发来的报价单，帮我提取核心条款：1. 产品型号和价格 2. 最小起订量 3. 付款条件 4. 交货周期。用中文整理成表格给我。</div>
+          </div>
+          <div class="border border-ink paper-card p-4">
+            <p class="font-mono text-[0.6rem] tracking-widest text-accent uppercase mb-2">场景 · 竞品截图</p>
+            <p class="font-serif text-[0.85rem] mb-3">看到一张截图想分析 ——</p>
+            <div class="prompt relative border border-ink bg-ink text-paper/95 font-mono text-[0.72rem] leading-relaxed p-3 pt-5">[发送截图] 这是竞品的促销活动截图，帮我分析一下他们的策略，以及我们可以参考什么。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="thin-rule mt-10"></div>
+
+  <!-- ░░░ §05 记忆 ░░░ -->
+  <section id="s05" class="mt-10 fade-in">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-1"><span class="sec-num text-6xl text-accent">05</span></div>
+      <div class="lg:col-span-11">
+        <p class="tag uppercase text-muted mb-1">第五章 · MEMORY</p>
+        <h3 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight mb-3">🧠 让它记住你：超强记忆功能</h3>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div class="md:col-span-5">
+            <h4 class="font-serif font-semibold text-lg mb-3 border-b border-line pb-1">Hermes 的记忆怎么工作</h4>
+            <div class="space-y-3 mb-4">
+              <div class="border border-ink p-3">
+                <p class="font-mono text-[0.72rem] font-bold text-accent">MEMORY.md</p>
+                <p class="font-serif text-[0.85rem] mt-1">它的工作笔记 —— 记录你们处理过的项目、踩过的坑、有用的信息。</p>
+              </div>
+              <div class="border border-ink p-3">
+                <p class="font-mono text-[0.72rem] font-bold text-accent">USER.md</p>
+                <p class="font-serif text-[0.85rem] mt-1">你的个人档案 —— 你的偏好、沟通风格、工作习惯。</p>
+              </div>
+            </div>
+            <p class="font-serif text-[0.85rem] italic text-muted">这两个文件在后台自动更新，你不需要手动管理。</p>
+            <figure class="mt-5 border-l-4 border-accent pl-4">
+              <blockquote class="font-display italic text-lg leading-snug">「越用越聪明 —— 一开始可能有些『生疏』，坚持用一两周就会明显不同。」</blockquote>
+            </figure>
+          </div>
+          <div class="md:col-span-7">
+            <h4 class="font-serif font-semibold text-lg mb-3 border-b border-line pb-1">主动告诉它记住什么</h4>
+            <div class="space-y-3 mb-5">
+              <div class="prompt note relative border border-ink paper-card font-mono text-[0.75rem] leading-relaxed p-4 pt-5">记住：我们的目标用户是 25-35 岁的年轻女性，对价格敏感但追求品质。以后跟产品相关的问题，都基于这个用户画像来分析。</div>
+              <div class="prompt note relative border border-ink paper-card font-mono text-[0.75rem] leading-relaxed p-4 pt-5">记住：我写文案的风格是轻松活泼、带点幽默感，不要用官方腔。</div>
+              <div class="prompt note relative border border-ink paper-card font-mono text-[0.75rem] leading-relaxed p-4 pt-5">记住：我们公司的品牌色是 #FF6B35，做任何视觉相关建议时参考这个。</div>
+            </div>
+            <h4 class="font-serif font-semibold text-lg mb-3 border-b border-line pb-1">让它告诉你它记住了什么</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="prompt relative border border-ink paper-card font-mono text-[0.75rem] leading-relaxed p-4 pt-5">你目前记住了关于我的哪些信息？</div>
+              <div class="prompt relative border border-ink paper-card font-mono text-[0.75rem] leading-relaxed p-4 pt-5">你对我们的项目了解多少？</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="thin-rule mt-10"></div>
+
+  <!-- ░░░ §06 定时任务 ░░░ -->
+  <section id="s06" class="mt-10 fade-in">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-1"><span class="sec-num text-6xl text-accent">06</span></div>
+      <div class="lg:col-span-11">
+        <p class="tag uppercase text-muted mb-1">第六章 · SCHEDULED TASKS</p>
+        <h3 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight mb-3">⏰ 定时任务：让助手帮你自动打卡</h3>
+        <p class="font-serif text-[0.97rem] leading-relaxed max-w-[65ch] mb-6">这是让很多人「惊呼好用」的功能 —— 你可以让助手在固定时间自动做某件事，结果发到你的飞书。<strong>用自然语言说就行。</strong></p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <h4 class="font-serif font-semibold text-lg mb-3 border-b border-line pb-1">基本语法</h4>
+            <div class="space-y-3">
+              <div class="prompt note relative border border-ink paper-card font-mono text-[0.74rem] leading-relaxed p-4 pt-5">每天早上 9 点，给我发一个今天的工作提醒，提醒我检查邮件、查看库存数据、跟进昨天的待办事项。</div>
+              <div class="prompt note relative border border-ink paper-card font-mono text-[0.74rem] leading-relaxed p-4 pt-5">每周一早上 8:30，帮我生成一个本周工作计划模板，发到这里。</div>
+              <div class="prompt note relative border border-ink paper-card font-mono text-[0.74rem] leading-relaxed p-4 pt-5">每天晚上 6 点，提醒我做一个今日工作复盘，问我今天完成了什么、遇到了什么问题。</div>
+            </div>
+            <h4 class="font-serif font-semibold text-lg mt-6 mb-3 border-b border-line pb-1">管理定时任务</h4>
+            <div class="space-y-2">
+              <div class="prompt relative border border-ink bg-ink text-paper/95 font-mono text-[0.74rem] leading-relaxed p-3 pt-5">帮我看看现在有哪些定时任务在跑？</div>
+              <div class="prompt relative border border-ink bg-ink text-paper/95 font-mono text-[0.74rem] leading-relaxed p-3 pt-5">把那个每天早上的提醒改成早上 8 点</div>
+              <div class="prompt relative border border-ink bg-ink text-paper/95 font-mono text-[0.74rem] leading-relaxed p-3 pt-5">暂停所有定时任务</div>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-serif font-semibold text-lg mb-3 border-b border-line pb-1">实战案例</h4>
+            <div class="space-y-4">
+              <div class="border border-ink paper-card p-4">
+                <p class="font-mono text-[0.6rem] tracking-widest text-accent uppercase mb-2">每日数据播报</p>
+                <div class="prompt relative border border-ink font-mono text-[0.74rem] leading-relaxed p-3 pt-5 bg-paper">每天上午 10 点，帮我搜索并汇总今天跨境电商行业的最新动态，包括：平台政策更新、竞品动向、热门品类趋势，发到这个对话。</div>
+              </div>
+              <div class="border border-ink paper-card p-4">
+                <p class="font-mono text-[0.6rem] tracking-widest text-accent uppercase mb-2">周报提醒</p>
+                <div class="prompt relative border border-ink font-mono text-[0.74rem] leading-relaxed p-3 pt-5 bg-paper">每周五下午 4 点，提醒我写周报，并给我一个本周报告的模板框架。</div>
+              </div>
+              <div class="border border-ink paper-card p-4">
+                <p class="font-mono text-[0.6rem] tracking-widest text-accent uppercase mb-2">内容日历提醒</p>
+                <div class="prompt relative border border-ink font-mono text-[0.74rem] leading-relaxed p-3 pt-5 bg-paper">每天早上 9 点，根据我们的产品特点，给我推荐一个今日适合发布的内容主题，附上简单的内容框架和发布建议。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="thin-rule mt-10"></div>
+
+  <!-- ░░░ §07 群聊 ░░░ -->
+  <section id="s07" class="mt-10 fade-in">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-1"><span class="sec-num text-6xl text-accent">07</span></div>
+      <div class="lg:col-span-11">
+        <p class="tag uppercase text-muted mb-1">第七章 · GROUP CHAT</p>
+        <h3 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight mb-3">🏢 群聊里用：在小组中召唤助手</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <h4 class="font-serif font-semibold text-lg mb-3 border-b border-line pb-1">在群里怎么叫它</h4>
+            <p class="font-serif text-[0.95rem] leading-relaxed mb-3">在群聊中，需要 <strong>@ 机器人</strong> 它才会响应。</p>
+            <div class="space-y-3">
+              <div class="prompt relative border border-ink paper-card font-mono text-[0.75rem] leading-relaxed p-4 pt-5">@[机器人名称] 帮我总结一下刚才的讨论要点</div>
+              <div class="prompt relative border border-ink paper-card font-mono text-[0.75rem] leading-relaxed p-4 pt-5">@[机器人名称] 大家刚才说的这个方案，帮我列出优缺点</div>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-serif font-semibold text-lg mb-3 border-b border-line pb-1">群聊适合做的事</h4>
+            <ul class="font-serif text-[0.92rem] leading-relaxed space-y-2">
+              <li class="flex gap-2"><span class="text-accent font-bold">◆</span><span><strong>会议实时记录</strong>：开会时把讨论发到群里，随时让它总结</span></li>
+              <li class="flex gap-2"><span class="text-accent font-bold">◆</span><span><strong>群讨论分析</strong>：讨论一段时间后，让它梳理结论和待办</span></li>
+              <li class="flex gap-2"><span class="text-accent font-bold">◆</span><span><strong>快速查资料</strong>：群里有人问问题，可以 @ 它来答</span></li>
+              <li class="flex gap-2"><span class="text-accent font-bold">◆</span><span><strong>起草公告</strong>：在群里讨论出结果后，让它帮忙写正式通知</span></li>
+            </ul>
+            <p class="font-serif text-[0.82rem] mt-4 border border-accent/40 bg-accent/5 px-3 py-2">⚠️ 注意：群聊中每个人的对话记录是隔离的，助手不会把 A 的私密信息告诉 B。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="double-rule mt-10"></div>
+
+  <!-- ░░░ §08 实战案例 20+ ░░░ -->
+  <section id="s08" class="mt-10 fade-in">
+    <div class="text-center mb-8">
+      <p class="tag uppercase text-accent mb-2 ornament">特 别 专 栏 · FIELD GUIDE</p>
+      <h3 class="font-display font-black text-4xl sm:text-5xl leading-tight">💼 工作场景实战案例 20+</h3>
+      <p class="font-display italic text-lg text-muted mt-2">按职能整理的 21 个实用 Prompt，直接复制使用</p>
+      <div class="thin-rule mt-5 max-w-md mx-auto"></div>
+    </div>
+
+    <!-- 内容创作 -->
+    <div class="mb-9">
+      <p class="font-display font-bold text-2xl mb-4 flex items-center gap-3"><span class="text-accent">📝</span> 内容创作与文案 <span class="font-mono text-[0.6rem] tracking-widest text-muted self-end mb-1.5">CASE 01–03</span></p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="border border-ink paper-card p-4">
+          <p class="font-mono text-[0.62rem] text-accent mb-2">案例 1 · 产品推广文案</p>
+          <div class="prompt relative border border-ink font-mono text-[0.71rem] leading-relaxed p-3 pt-5 bg-paper">帮我写一个 TikTok 短视频脚本，产品是[产品名]，目标是让用户在前 3 秒就被吸引，整体时长 30 秒，重点突出[核心卖点]，结尾要有行动号召。</div>
+        </div>
+        <div class="border border-ink paper-card p-4">
+          <p class="font-mono text-[0.62rem] text-accent mb-2">案例 2 · 批量改写标题</p>
+          <div class="prompt relative border border-ink font-mono text-[0.71rem] leading-relaxed p-3 pt-5 bg-paper">以下是我们即将发布的 5 个帖子标题，帮我改写成更有吸引力的版本，保持原意但增加好奇心和点击欲：[粘贴你的标题列表]</div>
+        </div>
+        <div class="border border-ink paper-card p-4">
+          <p class="font-mono text-[0.62rem] text-accent mb-2">案例 3 · 评论区话术</p>
+          <div class="prompt relative border border-ink font-mono text-[0.71rem] leading-relaxed p-3 pt-5 bg-paper">我们的产品是[产品类型]，帮我准备 10 条适合回复用户常见问题的话术，问题类型包括：问价格、问效果、问是否有货。语气要亲切自然，不要太营销感。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 数据与分析 -->
+    <div class="mb-9">
+      <p class="font-display font-bold text-2xl mb-4 flex items-center gap-3"><span class="text-accent">📊</span> 数据与分析 <span class="font-mono text-[0.6rem] tracking-widest text-muted self-end mb-1.5">CASE 04–06</span></p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="border border-ink paper-card p-4">
+          <p class="font-mono text-[0.62rem] text-accent mb-2">案例 4 · 解读数据报告</p>
+          <div class="prompt relative border border-ink font-mono text-[0.71rem] leading-relaxed p-3 pt-5 bg-paper">[发送数据截图或文件] 这是我们上周的销售数据，帮我分析：1. 整体趋势如何？2. 哪个产品 / 渠道表现最好 / 最差？3. 有什么值得关注的异常点？4. 给我 2-3 条建议。</div>
+        </div>
+        <div class="border border-ink paper-card p-4">
+          <p class="font-mono text-[0.62rem] text-accent mb-2">案例 5 · 竞品调研</p>
+          <div class="prompt relative border border-ink font-mono text-[0.71rem] leading-relaxed p-3 pt-5 bg-paper">帮我搜索一下[竞品名称]最近的动态，包括：新品上市情况、促销活动、用户反馈，整理成一个简报格式给我。</div>
+        </div>
+        <div class="border border-ink paper-card p-4">
+          <p class="font-mono text-[0.62rem] text-accent mb-2">案例 6 · 市场趋势分析</p>
+          <div class="prompt relative border border-ink font-mono text-[0.71rem] leading-relaxed p-3 pt-5 bg-paper">帮我分析[产品类目]在美国市场的趋势，从消费者需求、竞争格局、季节性规律几个角度给我一个完整概述。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 沟通与邮件 -->
+    <div class="mb-9">
+      <p class="font-display font-bold text-2xl mb-4 flex items-center gap-3"><span class="text-accent">📧</span> 沟通与邮件 <span class="font-mono text-[0.6rem] tracking-widest text-muted self-end mb-1.5">CASE 07–09</span></p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="border border-ink paper-card p-4">
+          <p class="font-mono text-[0.62rem] text-accent mb-2">案例 7 · 写英文邮件</p>
+          <div class="prompt relative border border-ink font-mono text-[0.71rem] leading-relaxed p-3 pt-5 bg-paper">帮我写一封英文邮件：背景 — 供应商延误了货期，导致客户投诉；收件人 — 美国买家 John；目的 — 解释情况、安抚对方、给出解决方案；要求 — 诚恳但专业，不要显得太弱势。</div>
+        </div>
+        <div class="border border-ink paper-card p-4">
+          <p class="font-mono text-[0.62rem] text-accent mb-2">案例 8 · 回复差评</p>
+          <div class="prompt relative border border-ink font-mono text-[0.71rem] leading-relaxed p-3 pt-5 bg-paper">这是一条产品差评：[粘贴差评内容] 帮我写一个回复：1. 承认问题但不过度道歉 2. 提出具体解决方案 3. 语气真诚，让其他看到的人也觉得我们服务好。</div>
+        </div>
+        <div class="border border-ink paper-card p-4">
+          <p class="font-mono text-[0.62rem] text-accent mb-2">案例 9 · 内部通知</p>
+          <div class="prompt relative border border-ink font-mono text-[0.71rem] leading-relaxed p-3 pt-5 bg-paper">帮我写一个内部通知：下周三下午 3 点全员视频会议，主题 Q3 目标回顾，所有人提前准备自己模块的数据总结，会议前一天发送给负责人。语气简洁，不超过 100 字。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 会议与规划 -->
+    <div class="mb-9">
+      <p class="font-display font-bold text-2xl mb-4 flex items-center gap-3"><span class="text-accent">🗓️</span> 会议与规划 <span class="font-mono text-[0.6rem] tracking-widest text-muted self-end mb-1.5">CASE 10–12</span></p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="border border-ink paper-card p-4">
+          <p class="font-mono text-[0.62rem] text-accent mb-2">案例 10 · 生成会议议程</p>
+          <div class="prompt relative border border-ink font-mono text-[0.71rem] leading-relaxed p-3 pt-5 bg-paper">下周开一个季度复盘会，参与者有运营、产品、市场三个部门，预计 2 小时，帮我生成详细议程，包括每个环节的目的、时间分配和主持人建议。</div>
+        </div>
+        <div class="border border-ink paper-card p-4">
+          <p class="font-mono text-[0.62rem] text-accent mb-2">案例 11 · 会议纪要生成</p>
+          <div class="prompt relative border border-ink font-mono text-[0.71rem] leading-relaxed p-3 pt-5 bg-paper">以下是今天会议的主要讨论内容：[粘贴记录或转文字] 帮我整理成标准会议纪要：会议时间地点、参与人员、讨论要点、决策事项、行动项（谁负责什么、截止时间）。</div>
+        </div>
+        <div class="border border-ink paper-card p-4">
+          <p class="font-mono text-[0.62rem] text-accent mb-2">案例 12 · 周工作计划</p>
+          <div class="prompt relative border border-ink font-mono text-[0.71rem] leading-relaxed p-3 pt-5 bg-paper">本周我需要完成以下事项：[列出待办] 请帮我按优先级排序，分配到周一到周五，每天不超过 3 个重要任务，给我一个可执行的计划表。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 学习与研究 -->
+    <div class="mb-9">
+      <p class="font-display font-bold text-2xl mb-4 flex items-center gap-3"><span class="text-accent">🔍</span> 学习与研究 <span class="font-mono text-[0.6rem] tracking-widest text-muted self-end mb-1.5">CASE 13–15</span></p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="border border-ink paper-card p-4">
+          <p class="font-mono text-[0.62rem] text-accent mb-2">案例 13 · 快速学习新知识</p>
+          <div class="prompt relative border border-ink font-mono text-[0.71rem] leading-relaxed p-3 pt-5 bg-paper">我对[某个话题]完全不了解，用 5 分钟能看完的方式给我讲清楚，用类比和例子，不要太多专业术语。</div>
+        </div>
+        <div class="border border-ink paper-card p-4">
+          <p class="font-mono text-[0.62rem] text-accent mb-2">案例 14 · 总结长文章</p>
+          <div class="prompt relative border border-ink font-mono text-[0.71rem] leading-relaxed p-3 pt-5 bg-paper">[发送文章链接或内容] 帮我用 3 分钟能读完的篇幅总结这篇文章，重点是：核心观点是什么、对我们的业务有什么启示。</div>
+        </div>
+        <div class="border border-ink paper-card p-4">
+          <p class="font-mono text-[0.62rem] text-accent mb-2">案例 15 · 搜索最新资讯</p>
+          <div class="prompt relative border border-ink font-mono text-[0.71rem] leading-relaxed p-3 pt-5 bg-paper">帮我搜索最近一个月内，TikTok Shop 关于[某类产品 / 某项政策]的最新消息，按时间顺序给我整理出来。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 运营与电商 -->
+    <div class="mb-9">
+      <p class="font-display font-bold text-2xl mb-4 flex items-center gap-3"><span class="text-accent">🛠️</span> 运营与电商 <span class="font-mono text-[0.6rem] tracking-widest text-muted self-end mb-1.5">CASE 16–18</span></p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="border border-ink paper-card p-4">
+          <p class="font-mono text-[0.62rem] text-accent mb-2">案例 16 · 优化产品标题</p>
+          <div class="prompt relative border border-ink font-mono text-[0.71rem] leading-relaxed p-3 pt-5 bg-paper">这是我们在 Amazon 上的产品标题：[当前标题]，产品是：[产品描述]。帮我优化这个标题，更适合搜索，包含核心关键词，同时让买家一眼看懂这个产品的核心价值。</div>
+        </div>
+        <div class="border border-ink paper-card p-4">
+          <p class="font-mono text-[0.62rem] text-accent mb-2">案例 17 · 生成 FAQ</p>
+          <div class="prompt relative border border-ink font-mono text-[0.71rem] leading-relaxed p-3 pt-5 bg-paper">我们的产品是[产品名]，功能特点是[简要描述]，帮我生成 20 个买家最可能问到的问题和答案，用于放在产品详情页。</div>
+        </div>
+        <div class="border border-ink paper-card p-4">
+          <p class="font-mono text-[0.62rem] text-accent mb-2">案例 18 · 节日促销方案</p>
+          <div class="prompt relative border border-ink font-mono text-[0.71rem] leading-relaxed p-3 pt-5 bg-paper">马上到[节日名]了，帮我设计电商促销方案：活动主题、折扣策略（不伤利润又有吸引力）、主打产品推荐、配合的社媒内容方向、活动时间安排。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 创意与头脑风暴 -->
+    <div class="mb-2">
+      <p class="font-display font-bold text-2xl mb-4 flex items-center gap-3"><span class="text-accent">🎨</span> 创意与头脑风暴 <span class="font-mono text-[0.6rem] tracking-widest text-muted self-end mb-1.5">CASE 19–21</span></p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="border border-ink paper-card p-4">
+          <p class="font-mono text-[0.62rem] text-accent mb-2">案例 19 · 品牌命名</p>
+          <div class="prompt relative border border-ink font-mono text-[0.71rem] leading-relaxed p-3 pt-5 bg-paper">我们要推出一个新品牌，主营[产品类别]，目标客户是[用户群体]，品牌调性是[关键词]。帮我头脑风暴 20 个品牌名，中英文都可以，并解释每个名字背后的含义和适合的理由。</div>
+        </div>
+        <div class="border border-ink paper-card p-4">
+          <p class="font-mono text-[0.62rem] text-accent mb-2">案例 20 · 解决「卡壳」问题</p>
+          <div class="prompt relative border border-ink font-mono text-[0.71rem] leading-relaxed p-3 pt-5 bg-paper">我遇到了一个问题：[描述问题]，我已经想到的方向有：[你的思路]。帮我从不同角度提供 5 个我可能没想到的解决思路。</div>
+        </div>
+        <div class="border border-ink paper-card p-4">
+          <p class="font-mono text-[0.62rem] text-accent mb-2">案例 21 · 起有趣的活动名</p>
+          <div class="prompt relative border border-ink font-mono text-[0.71rem] leading-relaxed p-3 pt-5 bg-paper">我们要搞一个[活动类型]，参与者是[受众]，目的是[活动目标]。帮我想 10 个响亮好记、适合在社交媒体传播的活动名称。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="double-rule mt-10"></div>
+
+  <!-- ░░░ §09 进阶技巧 ░░░ -->
+  <section id="s09" class="mt-10 fade-in">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-1"><span class="sec-num text-6xl text-accent">09</span></div>
+      <div class="lg:col-span-11">
+        <p class="tag uppercase text-muted mb-1">第九章 · ADVANCED</p>
+        <h3 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight mb-6">🎯 进阶技巧：让助手越用越聪明</h3>
+
+        <div class="space-y-7">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+            <div class="md:col-span-4">
+              <p class="font-display font-bold text-xl"><span class="text-accent">技巧 1</span> · 建立专属知识库</p>
+              <p class="font-serif text-[0.88rem] mt-1 text-muted">把公司重要文档、产品手册、品牌规范发给它，让它记住。</p>
+            </div>
+            <div class="md:col-span-8 space-y-3">
+              <div class="prompt note relative border border-ink paper-card font-mono text-[0.73rem] leading-relaxed p-4 pt-5">[发送文件] 这是我们的品牌使用手册，请记住里面的品牌规范。以后帮我写任何文案或做任何创意相关的事，都要遵守这些规范。</div>
+              <div class="prompt note relative border border-ink paper-card font-mono text-[0.73rem] leading-relaxed p-4 pt-5">这是我们产品的详细规格表，记住这些产品信息。以后我问任何关于产品的问题，直接基于这些数据回答，不用我每次都粘贴。</div>
+            </div>
+          </div>
+          <div class="thin-rule opacity-40"></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+            <div class="md:col-span-4">
+              <p class="font-display font-bold text-xl"><span class="text-accent">技巧 2</span> · 用「角色扮演」激活不同模式</p>
+            </div>
+            <div class="md:col-span-8 space-y-3">
+              <div class="prompt note relative border border-ink paper-card font-mono text-[0.73rem] leading-relaxed p-4 pt-5">现在你是一位资深电商运营专家，拥有 10 年的跨境电商经验，请以这个身份回答我接下来的问题：[你的问题]</div>
+              <div class="prompt note relative border border-ink paper-card font-mono text-[0.73rem] leading-relaxed p-4 pt-5">假设你是我们的竞品公司的产品经理，从你的角度分析，我们产品的弱点是什么？</div>
+            </div>
+          </div>
+          <div class="thin-rule opacity-40"></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+            <div class="md:col-span-4">
+              <p class="font-display font-bold text-xl"><span class="text-accent">技巧 3</span> · 串联任务，效率翻倍</p>
+              <p class="font-serif text-[0.88rem] mt-1 text-muted">不要每件事都单独发，把相关任务串起来。</p>
+            </div>
+            <div class="md:col-span-8">
+              <div class="prompt note relative border border-ink paper-card font-mono text-[0.73rem] leading-relaxed p-4 pt-5">我需要完成一系列任务，按顺序：1. 先帮我分析附件里的销售数据，找出最畅销的 TOP5 产品 2. 基于这 5 个产品，给我写 5 条适合发在小红书的种草文案 3. 再给这 5 条文案配上适合的话题标签（10 个 / 条）。</div>
+            </div>
+          </div>
+          <div class="thin-rule opacity-40"></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+            <div class="md:col-span-4">
+              <p class="font-display font-bold text-xl"><span class="text-accent">技巧 4</span> · 让它检查自己的输出</p>
+            </div>
+            <div class="md:col-span-8 space-y-3">
+              <div class="prompt note relative border border-ink paper-card font-mono text-[0.73rem] leading-relaxed p-4 pt-5">你刚才写的文案，帮我从用户的角度评估一下：第一眼看到这个文案，用户会有什么感受？有没有让他们困惑或者反感的地方？</div>
+              <div class="prompt note relative border border-ink paper-card font-mono text-[0.73rem] leading-relaxed p-4 pt-5">重新检查你的回答，有没有我原本的问题没有被回答到的部分？</div>
+            </div>
+          </div>
+          <div class="thin-rule opacity-40"></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+            <div class="md:col-span-4">
+              <p class="font-display font-bold text-xl"><span class="text-accent">技巧 5</span> · 保存好用的对话</p>
+              <p class="font-serif text-[0.88rem] mt-1 text-muted">当助手给了你一个很好的输出，把它存成模板。</p>
+            </div>
+            <div class="md:col-span-8">
+              <div class="prompt note relative border border-ink paper-card font-mono text-[0.73rem] leading-relaxed p-4 pt-5">这个格式 / 框架很好，帮我把这个当成模板记下来，以后我说「用[模板名]帮我写」的时候，就按这个格式来。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="thin-rule mt-10"></div>
+
+  <!-- ░░░ §10 常见问题 ░░░ -->
+  <section id="s10" class="mt-10 fade-in">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-1"><span class="sec-num text-6xl text-accent">10</span></div>
+      <div class="lg:col-span-11">
+        <p class="tag uppercase text-muted mb-1">第十章 · FAQ & PITFALLS</p>
+        <h3 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight mb-6">❓ 常见问题 & 避坑指南</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+          <div>
+            <p class="font-display font-bold text-lg mb-2"><span class="text-accent">Q1</span> 它没有响应怎么办？</p>
+            <ul class="font-serif text-[0.9rem] leading-relaxed space-y-1">
+              <li>· <strong>私聊</strong>：直接发消息，它应该会秒回</li>
+              <li>· <strong>群聊</strong>：必须 @ 它，否则它不会回应</li>
+              <li>· 如果长时间没反应，尝试重新发一遍</li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-display font-bold text-lg mb-2"><span class="text-accent">Q2</span> 它答错了怎么办？</p>
+            <div class="prompt relative border border-ink paper-card font-mono text-[0.72rem] leading-relaxed p-3 pt-5 mb-2">这个答案不对，正确的情况是[描述正确情况]，帮我重新回答。</div>
+            <div class="prompt relative border border-ink paper-card font-mono text-[0.72rem] leading-relaxed p-3 pt-5">你的回答基于什么信息？帮我搜索最新的资料再回答一遍。</div>
+            <p class="font-serif text-[0.8rem] mt-2 text-accent">⚠️ 涉及数字、日期、政策等重要信息，建议让它附上来源，你再核实一遍。</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-lg mb-2"><span class="text-accent">Q3</span> 对话很长，它会忘记吗？</p>
+            <p class="font-serif text-[0.9rem] leading-relaxed mb-2">Hermes 的记忆系统会主动保存重要信息，但单次对话的上下文有长度限制。若发现它「忘记」了，直接重新告诉它，或让它查询记忆：</p>
+            <div class="prompt relative border border-ink paper-card font-mono text-[0.72rem] leading-relaxed p-3 pt-5">你之前记录过关于我们品牌用户画像的信息，帮我回顾一下。</div>
+          </div>
+          <div>
+            <p class="font-display font-bold text-lg mb-2"><span class="text-accent">Q4</span> 它能做 / 不能做哪些事？</p>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="border border-ink p-3">
+                <p class="font-mono text-[0.6rem] text-accent mb-1">可以做 ✅</p>
+                <ul class="font-serif text-[0.78rem] leading-snug space-y-1">
+                  <li>· 写作、总结、翻译、分析</li>
+                  <li>· 搜索网络公开信息</li>
+                  <li>· 处理文件和图片</li>
+                  <li>· 设置定时提醒</li>
+                  <li>· 执行有明确步骤的任务</li>
+                </ul>
+              </div>
+              <div class="border border-ink p-3">
+                <p class="font-mono text-[0.6rem] text-accent mb-1">不应该做 ❌</p>
+                <ul class="font-serif text-[0.78rem] leading-snug space-y-1">
+                  <li>· 访问未分享的私密系统</li>
+                  <li>· 替你做需签字的决策</li>
+                  <li>· 处理高敏感隐私数据</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="font-display font-bold text-lg mb-2"><span class="text-accent">Q5</span> 每个人的对话是分开的吗？</p>
+            <p class="font-serif text-[0.9rem] leading-relaxed"><strong>是的。</strong>每个人的对话和记忆完全隔离，你和助手的对话不会被其他同事看到，他们也看不到你的信息。</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-lg mb-2"><span class="text-accent">Q6</span> 如何让回答更有参考价值？</p>
+            <div class="prompt relative border border-ink paper-card font-mono text-[0.72rem] leading-relaxed p-3 pt-5 mb-2">帮我搜索最新的数据和资料后再回答（不要只用你已有的知识）</div>
+            <div class="prompt relative border border-ink paper-card font-mono text-[0.72rem] leading-relaxed p-3 pt-5">回答时帮我注明信息的来源和时间，方便我核实</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="double-rule mt-10"></div>
+
+  <!-- ░░░ §11 7天挑战 ░░░ -->
+  <section id="s11" class="mt-10 fade-in">
+    <div class="text-center mb-6">
+      <p class="tag uppercase text-accent mb-2">连 载 · ONBOARDING</p>
+      <h3 class="font-display font-black text-3xl sm:text-4xl leading-tight">🎁 新手 7 天挑战</h3>
+      <p class="font-display italic text-muted mt-1">刚开始用，不知道从哪下手？试试这个打卡计划</p>
+    </div>
+    <table class="news font-serif text-[0.88rem]">
+      <thead><tr><th class="w-[12%]">天数</th><th class="w-[58%]">挑战任务</th><th class="w-[30%]">目的</th></tr></thead>
+      <tbody>
+        <tr><td class="font-mono font-bold text-accent">Day 1</td><td>自我介绍，告诉助手你是谁、做什么工作</td><td>初始化记忆档案</td></tr>
+        <tr><td class="font-mono font-bold text-accent">Day 2</td><td>发一份文件或图片让它分析</td><td>体验文件处理能力</td></tr>
+        <tr><td class="font-mono font-bold text-accent">Day 3</td><td>让它帮你完成一个真实的工作任务</td><td>验证实际价值</td></tr>
+        <tr><td class="font-mono font-bold text-accent">Day 4</td><td>设置一个每天早上的定时提醒</td><td>体验自动化</td></tr>
+        <tr><td class="font-mono font-bold text-accent">Day 5</td><td>在群里 @ 它，让它帮团队总结讨论</td><td>体验协作场景</td></tr>
+        <tr><td class="font-mono font-bold text-accent">Day 6</td><td>让它用不同角色 / 风格重写同一件事</td><td>探索创意能力</td></tr>
+        <tr><td class="font-mono font-bold text-accent">Day 7</td><td>回顾这一周，问它记住了你哪些信息</td><td>感受记忆累积效果</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="thin-rule mt-10"></div>
+
+  <!-- ░░░ §12 速查卡 ░░░ -->
+  <section id="s12" class="mt-10 fade-in">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-1"><span class="sec-num text-6xl text-accent">12</span></div>
+      <div class="lg:col-span-11">
+        <p class="tag uppercase text-muted mb-1">附录 · CHEAT SHEET</p>
+        <h3 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight mb-2">📌 快捷 Prompt 速查卡</h3>
+        <p class="font-serif text-[0.95rem] text-muted mb-6">收藏这些，随时复制使用。</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="border-2 border-ink paper-card p-4">
+            <p class="font-display font-bold text-base mb-2">📝 写作类</p>
+            <p class="font-mono text-[0.72rem] leading-relaxed">帮我把以下内容改写成更专业 / 更口语 / 更有趣的版本：[内容]</p>
+          </div>
+          <div class="border-2 border-ink paper-card p-4">
+            <p class="font-display font-bold text-base mb-2">📊 分析类</p>
+            <p class="font-mono text-[0.72rem] leading-relaxed">分析以下数据 / 内容的关键发现和行动建议：[数据 / 内容]</p>
+          </div>
+          <div class="border-2 border-ink paper-card p-4">
+            <p class="font-display font-bold text-base mb-2">🌐 搜索类</p>
+            <p class="font-mono text-[0.72rem] leading-relaxed">搜索[关键词]的最新信息，总结成 3-5 个要点给我</p>
+          </div>
+          <div class="border-2 border-ink paper-card p-4">
+            <p class="font-display font-bold text-base mb-2">✉️ 邮件类</p>
+            <p class="font-mono text-[0.72rem] leading-relaxed">帮我写一封[目的]的邮件，收件人是[关系]，语气[要求]</p>
+          </div>
+          <div class="border-2 border-ink paper-card p-4">
+            <p class="font-display font-bold text-base mb-2">📋 总结类</p>
+            <p class="font-mono text-[0.72rem] leading-relaxed">把这段内容总结成 3 句话 / 一页纸 / 一份简报：[内容]</p>
+          </div>
+          <div class="border-2 border-ink paper-card p-4">
+            <p class="font-display font-bold text-base mb-2">💡 头脑风暴类</p>
+            <p class="font-mono text-[0.72rem] leading-relaxed">关于[主题]，帮我从 5 个不同角度各提供 1 个创意方案</p>
+          </div>
+          <div class="border-2 border-accent bg-accent/5 p-4 sm:col-span-2 lg:col-span-3">
+            <p class="font-display font-bold text-base mb-2 text-accent">🔄 定时任务</p>
+            <p class="font-mono text-[0.72rem] leading-relaxed">每[时间]，帮我[任务描述]，结果发到这个对话</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ 卷尾语 / BYLINE ░░░ -->
+  <footer class="mt-14">
+    <div class="double-rule"></div>
+    <div class="py-8 text-center max-w-[60ch] mx-auto">
+      <p class="ornament text-accent text-sm mb-4">❖ ❖ ❖</p>
+      <blockquote class="font-display italic text-xl sm:text-2xl leading-snug">「AI 助手最大的价值，不是用来代替你思考，而是把你从重复性工作中解放出来，让你专注在真正需要人判断的事情上。」</blockquote>
+      <p class="font-serif text-lg mt-5">开始吧，发你的第一条消息！🚀</p>
+    </div>
+    <div class="thin-rule"></div>
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-2 py-4 font-mono text-[0.62rem] sm:text-xs tracking-[0.15em] text-muted uppercase">
+      <span>📮 遇到问题？联系你的管理员（王超）</span>
+      <span class="ornament text-accent hidden sm:inline">※</span>
+      <span>📅 手册版本：2026 年 6 月 · Powered by Hermes Agent / Nous Research</span>
+    </div>
+    <div class="double-rule"></div>
+    <p class="text-center font-display italic text-muted text-sm py-4">— 全 文 完 · THE HERMES GAZETTE —</p>
+  </footer>
+
+</main>
+<script>
+  // 入场动画：分批触发，避免一次性全亮
+  document.querySelectorAll('.fade-in').forEach((el, i) => {
+    el.style.animationDelay = (i * 0.05) + 's';
+  });
+</script>
+</body>
+</html>
